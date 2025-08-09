@@ -1,0 +1,21 @@
+version: 0.2
+
+phases:
+  install:
+    commands:
+      - echo "Installing nginx"
+      - apt-get update
+      - apt-get install -y nginx
+  
+  build:
+    commands:
+      - echo "Build phase started on $(date)"
+      - echo "Copying index.html to nginx web root"
+      - cp index.html /var/www/html/
+      - echo "Build completed successfully"
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: /var/www/html
+  name: royal-enfield-site-$(date +%Y-%m-%d)

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Royal Enfield Bike Enquiry</title>
+		<meta name="description" content="Simple modern enquiry page for Royal Enfield bikes." />
+		<style>
+			:root{
+				--bg:#0b0d10;
+				--card:#13171c;
+				--muted:#a9b2be;
+				--text:#eef2f6;
+				--accent:#e63946;
+				--accent-2:#ffd166;
+			}
+			*{box-sizing:border-box}
+			html,body{height:100%}
+			body{
+				margin:0;
+				font-family:-apple-system, Segoe UI, Roboto, Helvetica, Arial, "Noto Sans", sans-serif;
+				color:var(--text);
+				background:linear-gradient(180deg, #0b0d10 0%, #0f141a 100%);
+			}
+			a{color:inherit;text-decoration:none}
+			.container{width:100%;max-width:1100px;margin:0 auto;padding:0 20px}
+
+			/* Header */
+			header{
+				position:sticky;top:0;z-index:10;
+				backdrop-filter:saturate(180%) blur(10px);
+				background:rgba(11,13,16,0.6);
+				border-bottom:1px solid rgba(255,255,255,0.06);
+			}
+			.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+			.brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.3px}
+			.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
+			.cta{display:inline-block;padding:10px 16px;border-radius:10px;background:var(--accent);color:white;font-weight:600;border:1px solid rgba(255,255,255,.1)}
+			.cta:hover{filter:brightness(1.05)}
+
+			/* Hero */
+			.hero{
+				position:relative;min-height:62vh;display:grid;place-items:center;text-align:center;overflow:hidden;
+				border-bottom:1px solid rgba(255,255,255,0.06);
+			}
+			.hero::before{
+				content:"";position:absolute;inset:0;z-index:-2;
+				background:url('https://source.unsplash.com/1600x900/?royal-enfield,motorcycle') center/cover no-repeat;
+				filter:contrast(1.05) saturate(1.05);
+			}
+			.hero::after{
+				content:"";position:absolute;inset:0;z-index:-1;
+				background:linear-gradient(180deg, rgba(11,13,16,0.55) 0%, rgba(11,13,16,0.9) 75%, rgba(11,13,16,1) 100%),
+									 radial-gradient(800px 400px at 50% 20%, rgba(255,209,102,0.15), rgba(0,0,0,0));
+			}
+			.hero .content{padding:64px 0 72px}
+			.eyebrow{display:inline-block;color:var(--accent-2);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;margin-bottom:14px}
+			h1{margin:.2rem 0 1rem;font-size:clamp(2rem, 5vw, 3rem);line-height:1.12}
+			.subtitle{max-width:760px;margin:0 auto 1.6rem;color:var(--muted)}
+			.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+			.btn{display:inline-block;padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);font-weight:600}
+			.btn.primary{background:var(--accent);color:#fff}
+			.btn.ghost{background:transparent;color:var(--text)}
+
+			/* Sections */
+			section{padding:56px 0}
+			.section-title{font-size:1.6rem;margin:0 0 18px}
+			.section-sub{color:var(--muted);margin:0 0 28px}
+
+			/* Cards */
+			.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+			.card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+			.card img{width:100%;height:170px;object-fit:cover}
+			.card .body{padding:14px}
+			.card h3{margin:2px 0 6px;font-size:1.05rem}
+			.card p{margin:0;color:var(--muted);font-size:.95rem}
+
+			/* Features */
+			.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+			.feature{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:flex-start}
+			.badge{flex:0 0 36px;height:36px;border-radius:9px;display:grid;place-items:center;background:rgba(230,57,70,.15);border:1px solid rgba(230,57,70,.35)}
+			.feature h4{margin:2px 0 6px;font-size:1rem}
+			.feature p{margin:0;color:var(--muted);font-size:.95rem}
+
+			/* Form */
+			.form-wrap{background:linear-gradient(180deg, rgba(19,23,28,1) 0%, rgba(19,23,28,.6) 100%);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:20px}
+			form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+			label{display:block;font-size:.9rem;color:var(--muted);margin-bottom:6px}
+			input,select,textarea{
+				width:100%;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.12);
+				background:#0e1216;color:var(--text);
+			}
+			textarea{min-height:110px;grid-column:1/-1;resize:vertical}
+			.actions{grid-column:1/-1;display:flex;justify-content:flex-end}
+			.submit{cursor:pointer}
+
+			/* Footer */
+			footer{border-top:1px solid rgba(255,255,255,.06);padding:22px 0;color:var(--muted);text-align:center}
+
+			@media (max-width:520px){
+				.hero .content{padding:56px 0}
+			}
+		</style>
+	</head>
+	<body>
+		<header>
+			<div class="container nav">
+				<div class="brand"><span class="dot"></span> Royal Enfield Enquiry</div>
+				<a href="#enquiry" class="cta">Enquire Now</a>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero">
+				<div class="container content">
+					<span class="eyebrow">Ride the legend</span>
+					<h1>Your next Royal Enfield is a form away</h1>
+					<p class="subtitle">Explore popular Royal Enfield models, pick your favorite, and send an enquiry for a quick callback. No downloads. No fuss — just pure motorcycling.</p>
+					<div class="hero-actions">
+						<a href="#models" class="btn ghost">Browse Models</a>
+						<a href="#enquiry" class="btn primary">Request a Callback</a>
+					</div>
+				</div>
+			</section>
+
+			<section id="models">
+				<div class="container">
+					<h2 class="section-title">Popular Models</h2>
+					<p class="section-sub">A few favorites from the Royal Enfield lineup.</p>
+					<div class="grid">
+						<article class="card">
+							<img src="https://source.unsplash.com/800x600/?royal-enfield,classic-350" alt="Royal Enfield Classic 350" />
+							<div class="body">
+								<h3>Classic 350</h3>
+								<p>Timeless design meets a smooth, refined ride for everyday adventures.</p>
+							</div>
+						</article>
+						<article class="card">
+							<img src="https://source.unsplash.com/800x600/?royal-enfield,himalayan" alt="Royal Enfield Himalayan" />
+							<div class="body">
+								<h3>Himalayan</h3>
+								<p>Built for the rough stuff. Comfortable, capable, and ready for trails.</p>
+							</div>
+						</article>
+						<article class="card">
+							<img src="https://source.unsplash.com/800x600/?royal-enfield,interceptor-650" alt="Royal Enfield Interceptor 650" />
+							<div class="body">
+								<h3>Interceptor 650</h3>
+								<p>Twin-cylinder fun with classic roadster charm and modern reliability.</p>
+							</div>
+						</article>
+						<article class="card">
+							<img src="https://source.unsplash.com/800x600/?royal-enfield,meteor-350" alt="Royal Enfield Meteor 350" />
+							<div class="body">
+								<h3>Meteor 350</h3>
+								<p>Laid-back cruiser ergonomics with smooth city manners.</p>
+							</div>
+						</article>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="container">
+					<div class="features">
+						<div class="feature">
+							<div class="badge">🛠️</div>
+							<div>
+								<h4>Expert Guidance</h4>
+								<p>Get help choosing the right model, trim, and accessories for your ride.</p>
+							</div>
+						</div>
+						<div class="feature">
+							<div class="badge">🚚</div>
+							<div>
+								<h4>Quick Delivery</h4>
+								<p>Fast processing with transparent timelines and clear communication.</p>
+							</div>
+						</div>
+						<div class="feature">
+							<div class="badge">✅</div>
+							<div>
+								<h4>Hassle‑free Paperwork</h4>
+								<p>We guide you through finance and registration so you can focus on riding.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="enquiry">
+				<div class="container">
+					<h2 class="section-title">Send an Enquiry</h2>
+					<p class="section-sub">Fill in the details below and our team will call you back.</p>
+					<div class="form-wrap">
+						<form action="#" method="post">
+							<div>
+								<label for="name">Full Name</label>
+								<input id="name" name="name" type="text" placeholder="John Doe" required />
+							</div>
+							<div>
+								<label for="phone">Phone</label>
+								<input id="phone" name="phone" type="tel" placeholder="98765 43210" pattern="[0-9+\-() ]{7,}" required />
+							</div>
+							<div>
+								<label for="email">Email</label>
+								<input id="email" name="email" type="email" placeholder="you@example.com" />
+							</div>
+							<div>
+								<label for="city">City</label>
+								<input id="city" name="city" type="text" placeholder="Your city" />
+							</div>
+							<div>
+								<label for="model">Preferred Model</label>
+								<select id="model" name="model" required>
+									<option value="" disabled selected>Choose a model</option>
+									<option>Classic 350</option>
+									<option>Himalayan</option>
+									<option>Meteor 350</option>
+									<option>Interceptor 650</option>
+									<option>Continental GT 650</option>
+									<option>Bullet 350</option>
+								</select>
+							</div>
+							<textarea name="message" placeholder="Tell us your riding plans, preferred color, or any questions..."></textarea>
+							<div class="actions">
+								<button class="btn primary submit" type="submit">Submit Enquiry</button>
+							</div>
+						</form>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="container">
+				<small>Images sourced via Unsplash keywords. This is a demo enquiry page and not an official Royal Enfield website.</small>
+			</div>
+		</footer>
+	</body>
+	</html>
